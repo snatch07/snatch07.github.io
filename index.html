@@ -1,106 +1,299 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Profile</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f4;
-        }
-        header {
-            background-color: #0066cc;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
-        section {
-            padding: 20px;
-            background-color: white;
-            margin: 20px auto;
-            max-width: 800px;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-        h2 {
-            color: #0066cc;
-        }
-        img.profile {
-            width: 150px;
-            border-radius: 50%;
-            display: block;
-            margin: 0 auto 20px auto;
-        }
-        footer {
-            text-align: center;
-            padding: 10px;
-            background-color: #ddd;
-            margin-top: 40px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รัฐภูมิ ดงยะโสภา | Resume</title>
+<meta name="description" content="Resume ของ รัฐภูมิ ดงยะโสภา (Ratthaphoom Dongyasopha) นักศึกษาวิทยาการคอมพิวเตอร์ | Software Developer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef1f6;
+    --card:#ffffff;
+    --ink:#14171f;
+    --muted:#5b6475;
+    --line:#e3e7ef;
+    --dark:#14171f;
+    --dark2:#1f2430;
+    --accent:#2f6bff;
+    --accent2:#16c2a3;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Sarabun','Prompt',system-ui,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.pill{font-family:'Prompt','Sarabun',sans-serif}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ---------- Header ---------- */
+  header{
+    position:relative;overflow:hidden;color:#fff;
+    background:linear-gradient(135deg,#0f1218 0%,#1b2130 60%,#202a45 100%);
+  }
+  header::before,header::after{
+    content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;
+  }
+  header::before{width:340px;height:340px;background:var(--accent);top:-120px;right:-80px}
+  header::after{width:260px;height:260px;background:var(--accent2);bottom:-140px;left:30%;opacity:.22}
+  .hero{
+    position:relative;z-index:1;max-width:1100px;margin:0 auto;
+    padding:48px 28px;display:flex;align-items:center;gap:36px;
+  }
+  .avatar{
+    flex:none;width:190px;height:190px;border-radius:50%;
+    border:5px solid rgba(255,255,255,.9);
+    box-shadow:0 0 0 6px rgba(47,107,255,.35),0 18px 40px rgba(0,0,0,.45);
+    object-fit:cover;object-position:center 20%;background:#4cc9f0;
+  }
+  .hero h1{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:700;line-height:1.2}
+  .hero .en{font-size:clamp(1.1rem,2.2vw,1.55rem);font-weight:500;color:#d6dcf0;margin-top:4px}
+  .role{
+    display:inline-flex;align-items:center;gap:10px;margin-top:18px;
+    padding:8px 18px;border-radius:999px;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+    font-family:'Prompt',sans-serif;font-size:1rem;font-weight:500;
+  }
+  .role i{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 10px var(--accent2)}
+
+  /* ---------- Layout ---------- */
+  main{
+    max-width:1100px;margin:0 auto;padding:32px 28px 56px;
+    display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:start;
+  }
+  .col{display:flex;flex-direction:column;gap:20px}
+  .card{
+    background:var(--card);border-radius:var(--radius);padding:24px;
+    box-shadow:0 1px 2px rgba(20,23,31,.05),0 10px 30px rgba(20,23,31,.06);
+    border:1px solid rgba(255,255,255,.6);
+    transition:transform .25s ease,box-shadow .25s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(20,23,31,.06),0 16px 38px rgba(20,23,31,.1)}
+  .pill{
+    display:inline-block;background:var(--dark);color:#fff;
+    padding:6px 18px;border-radius:12px;font-size:1.05rem;font-weight:600;margin-bottom:18px;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact{list-style:none;display:flex;flex-direction:column}
+  .contact li{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);word-break:break-word}
+  .contact li:last-child{border:none;padding-bottom:0}
+  .contact li:first-child{padding-top:0}
+  .ico{
+    flex:none;width:40px;height:40px;border-radius:50%;background:var(--dark);color:#fff;
+    display:grid;place-items:center;
+  }
+  .ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .ico svg.fill{fill:currentColor;stroke:none}
+  .contact small{display:block;color:var(--muted);font-size:.85rem;line-height:1.3}
+  .contact span{font-size:.98rem}
+
+  /* ---------- Education ---------- */
+  .edu{display:flex;gap:14px}
+  .edu h3{font-size:1.05rem;font-weight:600;line-height:1.4;margin-bottom:4px}
+  .edu p{color:var(--muted);font-size:.96rem}
+  .gpa{
+    display:inline-block;margin-top:10px;padding:3px 14px;border-radius:999px;
+    background:linear-gradient(90deg,var(--accent),#6a8dff);color:#fff;
+    font-family:'Prompt',sans-serif;font-weight:600;font-size:.9rem;
+  }
+
+  /* ---------- Skills ---------- */
+  .tags{display:flex;flex-wrap:wrap;gap:10px}
+  .tag{
+    padding:6px 14px;border-radius:10px;background:#f1f4fa;border:1px solid var(--line);
+    font-size:.93rem;font-weight:500;transition:.2s;
+  }
+  .tag:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .tag.core{background:#e8efff;border-color:#cfdcff;color:#1b4ad0}
+  .tag.core:hover{background:var(--accent);color:#fff}
+
+  .lang{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .lang li{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .lang b{font-weight:600}
+  .lang em{font-style:normal;font-size:.85rem;color:var(--muted);background:#f1f4fa;padding:2px 12px;border-radius:999px}
+
+  .goal{display:flex;gap:14px}
+  .goal p{font-size:.98rem}
+
+  /* ---------- Right column ---------- */
+  .about{display:flex;gap:22px;align-items:flex-start}
+  .about p{font-size:1.1rem;line-height:1.8}
+  .about .ico{width:72px;height:72px}
+  .about .ico svg{width:34px;height:34px}
+
+  .project{
+    display:flex;gap:22px;align-items:flex-start;padding:22px 0;
+  }
+  .project + .project{border-top:2px dashed var(--line)}
+  .project:first-of-type{padding-top:4px}
+  .project:last-child{padding-bottom:4px}
+  .project .ico{width:84px;height:84px;border-radius:50%}
+  .project .ico svg{width:40px;height:40px}
+  .project.light .ico{background:#fff;color:var(--dark);border:3px solid var(--dark)}
+  .project h3{font-size:1.25rem;font-weight:600;line-height:1.4}
+  .rule{height:3px;margin:10px 0 12px;border-radius:3px;background:linear-gradient(90deg,var(--dark) 0,var(--dark) 30%,var(--line) 30%)}
+  .project p{color:#2d3341;font-size:1.02rem}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chips span{font-size:.8rem;font-weight:600;font-family:'Prompt',sans-serif;padding:2px 12px;border-radius:999px;background:#e8efff;color:#1b4ad0}
+  .chips span.g{background:#dcf7f1;color:#0b7a66}
+
+  footer{text-align:center;color:var(--muted);font-size:.88rem;padding:0 20px 36px}
+
+  /* ---------- Entrance animation ---------- */
+  .card{animation:rise .7s both ease}
+  .card:nth-child(2){animation-delay:.08s}
+  .card:nth-child(3){animation-delay:.16s}
+  .card:nth-child(4){animation-delay:.24s}
+  .card:nth-child(5){animation-delay:.32s}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.card{animation:none}.card:hover{transform:none}html{scroll-behavior:auto}}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:860px){
+    main{grid-template-columns:1fr}
+    .hero{flex-direction:column;text-align:center;padding:40px 20px}
+    .avatar{width:160px;height:160px}
+  }
+  @media (max-width:520px){
+    .about,.project{flex-direction:column}
+    main{padding:24px 16px 40px}
+  }
+
+  /* ---------- Print ---------- */
+  @media print{
+    body{background:#fff}
+    .card{box-shadow:none;border:1px solid var(--line);animation:none;break-inside:avoid}
+    header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .pill,.ico,.gpa,.tag,.chips span{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
 </head>
 <body>
 
-    <header>
-        <h1>Welcome to my profile</h1>
-    </header>
+<header>
+  <div class="hero">
+    <img class="avatar" src="profile.jpg" alt="รูปโปรไฟล์ รัฐภูมิ ดงยะโสภา">
+    <div>
+      <h1>รัฐภูมิ ดงยะโสภา</h1>
+      <p class="en">(Ratthaphoom Dongyasopha)</p>
+      <div class="role"><i></i>นักศึกษาวิทยาการคอมพิวเตอร์ | SOFTWARE DEVELOPER</div>
+    </div>
+  </div>
+</header>
 
-    <section>
-        <img src="117378697_2660617960855231_976312298760715370_n.jpg" alt="รูปโปรไฟล์ของฉัน" class="profile">
-        <h2>Personal Data</h2>
-        <p><strong>Name:</strong> นาย รัฐภูมิ ดงยะโสภา | Ratthaphoom Dongyasopha</p>
-        <p><strong>Student ID:</strong> 67040249122</p>
-        <p><strong>E-mail:</strong> 67040249122@udru.ac.th</p>
-        <p><strong>Number:</strong> 093-723-1475</p>
-        <p><strong>Specific interest:</strong> Web Development</p>
+<main>
+  <!-- ================= LEFT ================= -->
+  <aside class="col">
+
+    <section class="card">
+      <h2 class="pill">ข้อมูลติดต่อ</h2>
+      <ul class="contact">
+        <li>
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div>
+          <span><a href="tel:0937231475">093-723-1475</a></span>
+        </li>
+        <li>
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
+          <span><a href="mailto:ratthaphoom8230@gmail.com">ratthaphoom8230@gmail.com</a></span>
+        </li>
+        <li>
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <span>อุดรธานี ประเทศไทย</span>
+        </li>
+        <li>
+          <div class="ico"><svg class="fill" viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></div>
+          <span><small>GitHub</small><a href="https://github.com/snatch07" target="_blank" rel="noopener">github.com/snatch07</a></span>
+        </li>
+      </ul>
     </section>
 
-    <section>
-        <h2>Education</h2>
-        <p>กำลังศึกษาที่มหาวิทยาลัยราชภัฎอุดรธานี</p>
-        <p>คณะวิทยาศาสตร์</p>
-        <p>สาขาวิทยาการคอมพิวเตอร์</p>
-        <p>ปีการศึกษา 2567</p>
+    <section class="card">
+      <h2 class="pill">ประวัติการศึกษา</h2>
+      <div class="edu">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/></svg></div>
+        <div>
+          <h3>มหาวิทยาลัยราชภัฏอุบลราชธานี</h3>
+          <p>คณะวิทยาศาสตร์<br>สาขาวิทยาการคอมพิวเตอร์<br>กำลังศึกษาระดับปริญญาตรี ชั้นปีที่ 3</p>
+          <span class="gpa">GPA 3.16</span>
+        </div>
+      </div>
     </section>
 
-    <section>
-        <h2>Skill</h2>
-        <ul>
-            <li>HTML, CSS</li>
-            <li>การใช้ Git & GitHub</li>
-        </ul>
+    <section class="card">
+      <h2 class="pill">ทักษะ</h2>
+      <div class="tags">
+        <span class="tag core">Python</span>
+        <span class="tag core">C</span>
+        <span class="tag">Programming Fundamentals</span>
+        <span class="tag">Problem-Solving</span>
+        <span class="tag">Machine Learning Classification</span>
+      </div>
     </section>
 
-    <section>
-        <h2>Activity</h2>
-        <ul>
-            <li>(Progressing)</li>
-        </ul>
+    <section class="card">
+      <h2 class="pill">ภาษา</h2>
+      <ul class="lang">
+        <li><b>ภาษาไทย</b><em>เจ้าของภาษา</em></li>
+        <li><b>ภาษาอังกฤษ</b><em>ทักษะการพูด</em></li>
+      </ul>
     </section>
 
-    <section>
-        <h2>Achievement</h2>
-        <ul>
-            <li>ผ่านการสอบ B1</li>
-        </ul>
-        
+    <section class="card">
+      <h2 class="pill">เป้าหมาย</h2>
+      <div class="goal">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+        <p>มุ่งหวังโอกาสฝึกงานหรือทำงานตำแหน่ง Software Developer เพื่อประยุกต์ใช้ทักษะการเขียนโปรแกรมและเรียนรู้การพัฒนาซอฟต์แวร์ในโครงการจริง</p>
+      </div>
     </section>
 
-    <section>
-        <h2>Social media</h2>
-        <p>
-            <a href="https://www.facebook.com/phoom.rww" target="_blank">Facebook</a> |
-            <a href="https://github.com/snatch07" target="_blank">GitHub</a>
-        </p>
+  </aside>
+
+  <!-- ================= RIGHT ================= -->
+  <div class="col">
+
+    <section class="card">
+      <h2 class="pill">ประวัติส่วนตัว</h2>
+      <div class="about">
+        <div class="ico"><svg class="fill" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c0-4.6 3.8-7.5 8.5-7.5s8.5 2.9 8.5 7.5z"/></svg></div>
+        <p>นักศึกษาชั้นปีที่ 3 สาขาวิทยาการคอมพิวเตอร์ สนใจการพัฒนาซอฟต์แวร์ ปัญญาประดิษฐ์ และ Machine Learning มีพื้นฐาน Python และ C และพร้อมเรียนรู้และนำความรู้ไปใช้กับงานจริง</p>
+      </div>
     </section>
 
-    <footer>
-        <p>&copy; 2025 by Ratthaphoom </p>
-    </footer>
+    <section class="card">
+      <h2 class="pill">โครงงาน</h2>
+
+      <article class="project">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="14" rx="2"/><path d="M2.5 8.5h19M1 21h22"/><path d="M12 10.5l3 5.2H9z"/></svg></div>
+        <div>
+          <h3>ระบบตรวจจับเว็บไซต์ Phishing ด้วย AI</h3>
+          <div class="rule"></div>
+          <p>ศึกษาการประยุกต์ใช้ AI เพื่อช่วยตรวจจับเว็บไซต์ที่อาจเป็นอันตราย โดยใช้ความรู้ด้านการเขียนโปรแกรมและความปลอดภัยไซเบอร์</p>
+          <div class="chips"><span>AI</span><span>Cyber Security</span><span class="g">Python</span></div>
+        </div>
+      </article>
+
+      <article class="project light">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 22v-9"/><path d="M12 13c-2.5-.3-4-2-4-4.5C8 6 10 4 12 2c2 2 4 4 4 6.500 0 2.500-1.500 4.200-4 4.500z"/><path d="M12 13c-2 3.500-5.500 4-8 2.500 0-3 2-5.500 5-5.500"/><path d="M12 13c2 3.500 5.500 4 8 2.500 0-3-2-5.500-5-5.500"/></svg></div>
+        <div>
+          <h3>การจำแนกชนิดดอก Iris ด้วย Machine Learning</h3>
+          <div class="rule"></div>
+          <p>จำแนกชนิดดอก Iris จากคุณลักษณะของชุดข้อมูลด้วยแนวคิด classification และการพัฒนาโมเดล ML</p>
+          <div class="chips"><span>Machine Learning</span><span>Classification</span><span class="g">Python</span></div>
+        </div>
+      </article>
+    </section>
+
+  </div>
+</main>
+
+<footer>© 2026 รัฐภูมิ ดงยะโสภา · Ratthaphoom Dongyasopha</footer>
 
 </body>
 </html>
