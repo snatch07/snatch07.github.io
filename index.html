@@ -174,11 +174,23 @@
     header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .pill,.ico,.gpa,.tag,.chips span{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
+
+  .language-toggle{
+    position:absolute;z-index:5;top:20px;right:max(22px,calc((100% - 1100px)/2));
+    border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.13);
+    color:#fff;border-radius:999px;padding:9px 17px;font:600 .9rem 'Prompt',sans-serif;
+    cursor:pointer;backdrop-filter:blur(8px);transition:.2s
+  }
+  .language-toggle:hover{background:#fff;color:#14171f}
+  @media(max-width:860px){.language-toggle{top:14px;right:14px}}
+  @media print{.language-toggle{display:none}}
+
 </style>
 </head>
 <body>
 
 <header>
+  <button id="languageToggle" class="language-toggle" type="button" aria-label="Switch to English">EN | ไทย</button>
   <div class="hero">
     <img class="avatar" src="profile.jpg" alt="รูปโปรไฟล์ รัฐภูมิ ดงยะโสภา">
     <div>
@@ -295,6 +307,69 @@
 </main>
 
 <footer>© 2026 รัฐภูมิ ดงยะโสภา · Ratthaphoom Dongyasopha</footer>
+
+
+<script>
+(() => {
+  const translations = [
+    ["h1","รัฐภูมิ ดงยะโสภา","Ratthaphoom Dongyasopha"],
+    [".role","นักศึกษาวิทยาการคอมพิวเตอร์ | SOFTWARE DEVELOPER","Computer Science Student | SOFTWARE DEVELOPER"],
+    ["aside .card:nth-child(1) .pill","ข้อมูลติดต่อ","CONTACT"],
+    ["aside .card:nth-child(2) .pill","ประวัติการศึกษา","EDUCATION"],
+    [".edu h3","มหาวิทยาลัยราชภัฏอุดรธานี","Udon Thani Rajabhat University"],
+    [".edu p","คณะวิทยาศาสตร์<br>สาขาวิทยาการคอมพิวเตอร์<br>กำลังศึกษาระดับปริญญาตรี ชั้นปีที่ 3","Faculty of Science<br>Computer Science<br>Bachelor's Degree Candidate · 3rd Year"],
+    ["aside .card:nth-child(3) .pill","ทักษะ","SKILLS"],
+    ["aside .card:nth-child(4) .pill","ภาษา","LANGUAGES"],
+    [".lang li:nth-child(1) b","ภาษาไทย","Thai"],
+    [".lang li:nth-child(1) em","เจ้าของภาษา","Native"],
+    [".lang li:nth-child(2) b","ภาษาอังกฤษ","English"],
+    [".lang li:nth-child(2) em","ทักษะการพูด","Speaking"],
+    ["aside .card:nth-child(5) .pill","เป้าหมาย","CAREER OBJECTIVE"],
+    [".goal p","มุ่งหวังโอกาสฝึกงานหรือทำงานตำแหน่ง Software Developer เพื่อประยุกต์ใช้ทักษะการเขียนโปรแกรมและเรียนรู้การพัฒนาซอฟต์แวร์ในโครงการจริง","Seeking an internship or Software Developer opportunity to apply programming skills, learn software development practices, and contribute to real-world projects."],
+    ["main > .col:nth-child(2) .card:nth-child(1) .pill","ประวัติส่วนตัว","PROFILE"],
+    [".about p","นักศึกษาชั้นปีที่ 3 สาขาวิทยาการคอมพิวเตอร์ สนใจการพัฒนาซอฟต์แวร์ ปัญญาประดิษฐ์ และ Machine Learning มีพื้นฐาน Python และ C และพร้อมเรียนรู้และนำความรู้ไปใช้กับงานจริง","Third-year Computer Science student interested in software development, artificial intelligence, and machine learning. Familiar with Python and C, eager to learn and apply technical knowledge to practical projects."],
+    ["main > .col:nth-child(2) .card:nth-child(2) .pill","โครงงาน","ACADEMIC PROJECTS"],
+    [".project:nth-of-type(1) h3","ระบบตรวจจับเว็บไซต์ Phishing ด้วย AI","AI-Based Phishing Website Detection"],
+    [".project:nth-of-type(1) p","ศึกษาการประยุกต์ใช้ AI เพื่อช่วยตรวจจับเว็บไซต์ที่อาจเป็นอันตราย โดยใช้ความรู้ด้านการเขียนโปรแกรมและความปลอดภัยไซเบอร์","Explored the application of AI techniques to help identify potentially malicious websites, applying programming knowledge and cybersecurity concepts."],
+    [".project:nth-of-type(2) h3","การจำแนกชนิดดอก Iris ด้วย Machine Learning","Iris Flower Classification Using Machine Learning"],
+    [".project:nth-of-type(2) p","จำแนกชนิดดอก Iris จากคุณลักษณะของชุดข้อมูลด้วยแนวคิด classification และการพัฒนาโมเดล ML","Classified Iris flower species using dataset features by applying classification concepts and machine learning model development."]
+  ];
+
+  const button = document.getElementById("languageToggle");
+  let currentLanguage = "th";
+
+  function setLanguage(language) {
+    currentLanguage = language;
+    translations.forEach(([selector, thai, english]) => {
+      const elements = document.querySelectorAll(selector);
+      // For repeated section titles, update the first still-matching Thai/English element.
+      let target = Array.from(elements).find(el => {
+        const value = el.innerHTML.trim();
+        return value === thai || value === english;
+      });
+      if (target) target.innerHTML = language === "en" ? english : thai;
+    });
+
+    // Translate the location while preserving the GitHub/contact links.
+    const location = Array.from(document.querySelectorAll(".contact li span"))
+      .find(el => el.textContent.trim() === "อุดรธานี ประเทศไทย" || el.textContent.trim() === "Udon Thani, Thailand");
+    if (location) location.textContent = language === "en" ? "Udon Thani, Thailand" : "อุดรธานี ประเทศไทย";
+
+    document.documentElement.lang = language;
+    document.title = language === "en"
+      ? "Ratthaphoom Dongyasopha | Resume"
+      : "รัฐภูมิ ดงยะโสภา | Resume";
+    button.textContent = language === "en" ? "ไทย | EN" : "EN | ไทย";
+    button.setAttribute("aria-label", language === "en" ? "เปลี่ยนเป็นภาษาไทย" : "Switch to English");
+    try { localStorage.setItem("resumeLanguage", language); } catch (e) {}
+  }
+
+  button.addEventListener("click", () => setLanguage(currentLanguage === "th" ? "en" : "th"));
+  let saved = "th";
+  try { saved = localStorage.getItem("resumeLanguage") || "th"; } catch (e) {}
+  setLanguage(saved === "en" ? "en" : "th");
+})();
+</script>
 
 </body>
 </html>
